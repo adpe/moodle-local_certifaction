@@ -1,0 +1,96 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template local_certifaction/verification
+
+    Certifaction blockchain verification panel for a single submission file.
+
+    Context variables required for this template:
+    * found - Whether verification data is available.
+    * level - Overall level: success, warning or danger.
+    * levelsuccess / levelwarning / leveldanger - Booleans mirroring level (for the icon).
+    * headline - The headline message.
+    * registered - Certification is registered.
+    * issuerverified - Issuer identity is verified.
+    * anchored - Confirmed (anchored) on the blockchain.
+    * anchoring - Currently being anchored on the blockchain.
+    * revoked - Certification has been revoked.
+    * hasdate - A registration date is available.
+    * registeredatformatted - Formatted registration date/time.
+    * hasissuer - An issuer title is available.
+    * issuertitle - The issuer title.
+
+    Example context (json):
+    {
+        "found": true,
+        "level": "warning",
+        "levelsuccess": false,
+        "levelwarning": true,
+        "leveldanger": false,
+        "headline": "This document has been registered by an unverified issuer.",
+        "registered": true,
+        "issuerverified": false,
+        "anchored": false,
+        "anchoring": true,
+        "revoked": false,
+        "hasdate": true,
+        "registeredatformatted": "Sunday, 7 June 2026, 5:34 PM",
+        "hasissuer": true,
+        "issuertitle": "Adrian Perez Rodriguez"
+    }
+}}
+<div class="local-certifaction-verification alert alert-{{level}}" role="status">
+    <button type="button" class="local-certifaction-close btn btn-link btn-sm p-0"
+            aria-label="{{#str}}closebuttontitle, core{{/str}}">
+        <span aria-hidden="true">&times;</span>
+    </button>
+
+    {{#found}}
+    <ul class="list-unstyled mb-2">
+        <li class="mb-2">
+            {{#registered}}<i class="fa fa-check-circle text-success" aria-hidden="true"></i>{{/registered}}{{^registered}}<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>{{/registered}}
+            {{#str}}checktamperproof, local_certifaction{{/str}}
+        </li>
+        <li class="mb-2">
+            {{#issuerverified}}<i class="fa fa-check-circle text-success" aria-hidden="true"></i> {{#str}}checkissuerverified, local_certifaction{{/str}}{{/issuerverified}}
+            {{^issuerverified}}<i class="fa fa-exclamation-circle text-warning" aria-hidden="true"></i> {{#str}}checkissuerunverified, local_certifaction{{/str}}{{/issuerverified}}
+        </li>
+        <li class="mb-2">
+            {{#anchored}}<i class="fa fa-check-circle text-success" aria-hidden="true"></i>{{/anchored}}
+            {{#anchoring}}<i class="fa fa-circle-notch text-success" aria-hidden="true"></i>{{/anchoring}}
+            {{^anchored}}{{^anchoring}}<i class="fa fa-times-circle text-danger" aria-hidden="true"></i>{{/anchoring}}{{/anchored}}
+            {{#str}}checkblockchainanchoring, local_certifaction{{/str}}
+            {{#anchoring}}<div class="text-muted small mt-1">{{#str}}anchoringnote, local_certifaction{{/str}}</div>{{/anchoring}}
+        </li>
+        <li class="mb-2">
+            {{^revoked}}<i class="fa fa-check-circle text-success" aria-hidden="true"></i> {{#str}}checkvalid, local_certifaction{{/str}}{{/revoked}}
+            {{#revoked}}<i class="fa fa-times-circle text-danger" aria-hidden="true"></i> {{#str}}checkrevoked, local_certifaction{{/str}}{{/revoked}}
+        </li>
+    </ul>
+
+    {{#hasdate}}
+    <div><strong>{{#str}}issuedatetime, local_certifaction{{/str}}:</strong> {{registeredatformatted}}</div>
+    {{/hasdate}}
+    {{#hasissuer}}
+    <div><strong>{{#str}}issuerlabel, local_certifaction{{/str}}:</strong> {{issuertitle}}</div>
+    {{/hasissuer}}
+    {{/found}}
+
+    {{^found}}
+    <p class="mb-0 text-muted">{{#str}}verificationunavailable, local_certifaction{{/str}}</p>
+    {{/found}}
+</div>

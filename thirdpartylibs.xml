@@ -1,0 +1,157 @@
+<?xml version="1.0"?>
+<libraries>
+  <library>
+    <location>vendor/adpe/php-certifaction-api</location>
+    <name>php-certifaction-api</name>
+    <description>PHP client for the Certifaction blockchain API.</description>
+    <version>dev-main</version>
+    <license>MIT</license>
+    <repository>https://github.com/adpe/php-certifaction-api</repository>
+    <copyrights>
+      <copyright>Adrian Perez</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/autoload.php</location>
+    <name>Composer autoloader</name>
+    <description>Composer-generated autoloader entry point.</description>
+    <version>2</version>
+    <license>MIT</license>
+    <repository>https://github.com/composer/composer</repository>
+    <copyrights>
+      <copyright>Nils Adermann, Jordi Boggiano</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/composer</location>
+    <name>Composer</name>
+    <description>Composer-generated autoloader runtime and installed package metadata.</description>
+    <version>2</version>
+    <license>MIT</license>
+    <repository>https://github.com/composer/composer</repository>
+    <copyrights>
+      <copyright>Nils Adermann, Jordi Boggiano</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/guzzlehttp/guzzle</location>
+    <name>Guzzle</name>
+    <description>Guzzle is a PHP HTTP client library.</description>
+    <version>7.11.1</version>
+    <license>MIT</license>
+    <repository>https://github.com/guzzle/guzzle</repository>
+    <copyrights>
+      <copyright>Michael Dowling and the Guzzle community</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/guzzlehttp/promises</location>
+    <name>Guzzle Promises</name>
+    <description>Guzzle promises library.</description>
+    <version>2.5.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/guzzle/promises</repository>
+    <copyrights>
+      <copyright>Michael Dowling and the Guzzle community</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/guzzlehttp/psr7</location>
+    <name>Guzzle PSR-7</name>
+    <description>PSR-7 message implementation that also provides common utility methods.</description>
+    <version>2.11.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/guzzle/psr7</repository>
+    <copyrights>
+      <copyright>Michael Dowling and the Guzzle community</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/kornrunner/keccak</location>
+    <name>Keccak</name>
+    <description>Pure PHP implementation of the Keccak (SHA-3) hashing algorithm.</description>
+    <version>1.1.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/kornrunner/php-keccak</repository>
+    <copyrights>
+      <copyright>Boris Momčilović</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/psr/http-client</location>
+    <name>PSR-18 HTTP Client</name>
+    <description>Common interface for HTTP clients (PSR-18).</description>
+    <version>1.0.3</version>
+    <license>MIT</license>
+    <repository>https://github.com/php-fig/http-client</repository>
+    <copyrights>
+      <copyright>PHP-FIG</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/psr/http-factory</location>
+    <name>PSR-17 HTTP Factories</name>
+    <description>Common interfaces for PSR-7 HTTP message factories (PSR-17).</description>
+    <version>1.1.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/php-fig/http-factory</repository>
+    <copyrights>
+      <copyright>PHP-FIG</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/psr/http-message</location>
+    <name>PSR-7 HTTP Message</name>
+    <description>Common interface for HTTP messages (PSR-7).</description>
+    <version>2.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/php-fig/http-message</repository>
+    <copyrights>
+      <copyright>PHP-FIG</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/ralouphie/getallheaders</location>
+    <name>getallheaders</name>
+    <description>A polyfill for the getallheaders() function.</description>
+    <version>3.0.3</version>
+    <license>MIT</license>
+    <repository>https://github.com/ralouphie/getallheaders</repository>
+    <copyrights>
+      <copyright>Ralph Khattar</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/symfony/deprecation-contracts</location>
+    <name>Symfony Deprecation Contracts</name>
+    <description>A generic function and convention to trigger deprecation notices.</description>
+    <version>3.7.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/symfony/deprecation-contracts</repository>
+    <copyrights>
+      <copyright>Fabien Potencier and the Symfony community</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/symfony/polyfill-mbstring</location>
+    <name>Symfony Polyfill: Mbstring</name>
+    <description>Symfony polyfill for the Mbstring extension.</description>
+    <version>1.38.1</version>
+    <license>MIT</license>
+    <repository>https://github.com/symfony/polyfill-mbstring</repository>
+    <copyrights>
+      <copyright>Fabien Potencier and the Symfony community</copyright>
+    </copyrights>
+  </library>
+  <library>
+    <location>vendor/symfony/polyfill-php80</location>
+    <name>Symfony Polyfill: PHP 8.0</name>
+    <description>Symfony polyfill backporting some PHP 8.0+ features to lower PHP versions.</description>
+    <version>1.37.0</version>
+    <license>MIT</license>
+    <repository>https://github.com/symfony/polyfill-php80</repository>
+    <copyrights>
+      <copyright>Fabien Potencier, Nicolas Grekas and the Symfony community</copyright>
+    </copyrights>
+  </library>
+</libraries>

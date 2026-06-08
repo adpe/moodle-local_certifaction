@@ -18,7 +18,7 @@
  * Plugin version and other meta-data are defined here.
  *
  * @package     local_certifaction
- * @copyright   2022 Adrian Perez <me@adrianperez.me>
+ * @copyright   2026 Adrian Perez <me@adrianperez.me>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -26,6 +26,6 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_certifaction';
 $plugin->release = '0.1.0';
-$plugin->version = 2022121001;
+$plugin->version = 2026060800;
 $plugin->requires = 2020061500;
-$plugin->maturity = MATURITY_BETA;
+$plugin->maturity = MATURITY_ALPHA;

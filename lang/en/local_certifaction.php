@@ -19,23 +19,35 @@
  *
  * @package     local_certifaction
  * @category    string
- * @copyright   2022 Adrian Perez <me@adrianperez.me>
+ * @copyright   2026 Adrian Perez <me@adrianperez.me>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-$string['pluginname'] = 'Certifaction';
-
-// Settings.
-$string['certifactionsettings'] = 'Certifaction settings';
-$string['certifactionenabled'] = 'Enable integration';
-$string['certifactionbaseuri'] = 'Base URI';
-$string['certifactionbaseuri_desc'] = 'Please set the Görli Testnet base URI "https://api.testnet.certifaction.io" for testing purposes.';
-$string['certifactionapikey'] = 'API key';
+$string['anchoringnote'] = 'This document is currently being anchored on the Ethereum blockchain. This may take from a few minutes to several hours. You do not need to wait for this to finish. The document is already valid and can be used immediately.';
+$string['certifactionapikey'] = 'API Key';
 $string['certifactionapikey_desc'] = 'Please set the API key from <a href="https://app.certifaction.io/settings/api-keys" target="_blank">Certification.io</a>.';
-
-// Misc.
+$string['certifactionenabled'] = 'Enable integration';
+$string['certifactionsettings'] = 'Certifaction settings';
 $string['certifactionsubmission'] = 'Make your documents tamper-proof on the blockchain';
-$string['certifactionsubmission_help'] =
-        'If enabled, the submitted files will be stored tamper-proof and protected against fraud by signing their digital fingerprints on the blockchain.';
+$string['certifactionsubmission_help'] = 'If enabled, the submitted files will be stored tamper-proof and protected against fraud by signing their digital fingerprints on the blockchain.';
+$string['checkblockchainanchoring'] = 'Blockchain anchoring';
+$string['checkissuerunverified'] = 'Unverified issuer';
+$string['checkissuerverified'] = 'Verified issuer';
+$string['checkrevoked'] = 'Revoked';
+$string['checktamperproof'] = 'Tamper-proof certification';
+$string['checkvalid'] = 'Valid (no revocation)';
+$string['detailslabel'] = 'Details';
+$string['headlineauthenticissuer'] = 'This document is authentic and from a verified issuer.';
+$string['headlineinvalid'] = 'This document could not be verified.';
+$string['headlinerevoked'] = 'This document has been revoked.';
+$string['headlineunknown'] = 'No verification information is available for this document.';
+$string['headlineunverifiedissuer'] = 'This document has been registered by an unverified issuer.';
+$string['issuedatetime'] = 'Issue date & time';
+$string['issuerlabel'] = 'Issuer';
+$string['pluginname'] = 'Certifaction';
+$string['registerfailed'] = 'Certifaction did not return a valid document, so the file was not registered. Enable developer debugging to see the API response.';
+$string['statuscertified'] = 'Tamper-proof';
+$string['statuspending'] = 'Not registered';
+$string['verificationunavailable'] = 'This document is not registered with Certifaction yet.';
