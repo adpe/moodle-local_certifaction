@@ -68,6 +68,15 @@ jobs:
           ini-values: max_input_vars=5000
           coverage: none
 
+      - name: Install plugin Composer dependencies
+        # vendor/ is not committed, so install the bundled libraries declared in
+        # thirdpartylibs.xml here (before the plugin is copied into Moodle) so paths
+        # such as vendor/adpe/php-certifaction-api exist for grunt and the checkers.
+        working-directory: plugin
+        run: composer install --no-dev --no-interaction --no-progress --prefer-dist
+        env:
+          COMPOSER_AUTH: '{"github-oauth":{"github.com":"${{ secrets.GITHUB_TOKEN }}"}}'
+
       - name: Initialise moodle-plugin-ci
         run: |
           composer create-project -n --no-dev --prefer-dist moodlehq/moodle-plugin-ci ci ^4
