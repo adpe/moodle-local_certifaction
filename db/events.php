@@ -14,11 +14,19 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
+/**
+ * Event observers for local_certifaction.
+ *
+ * @package     local_certifaction
+ * @copyright   2026 Adrian Perez <me@adrianperez.me>
+ * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+ */
+
 defined('MOODLE_INTERNAL') || die();
 
 $observers = [
     [
         'eventname' => '\mod_assign\event\assessable_submitted',
-        'callback' => 'local_certifaction_observer::assignsubmission_submitted'
+        'callback' => 'local_certifaction_observer::assignsubmission_submitted',
     ],
 ];

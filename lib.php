@@ -15,10 +15,10 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Functions used by plugin.
+ * Library functions for local_certifaction.
  *
  * @package     local_certifaction
- * @copyright   2022 Adrian Perez <me@adrianperez.me>
+ * @copyright   2026 Adrian Perez <me@adrianperez.me>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
@@ -27,19 +27,19 @@ use local_certifaction\utils;
 /**
  * Inject the Certifaction settings into all assign module settings forms.
  *
- * @param moodleform $formwrapper The Moodle quick form wrapper object.
+ * @param moodleform $formwrapper The moodle quickforms wrapper object.
  * @param MoodleQuickForm $mform The actual form object (required to modify the form).
- * @throws coding_exception
- * @throws dml_exception
  */
-function local_certifaction_coursemodule_standard_elements(moodleform $formwrapper, MoodleQuickForm $mform) {
+function local_certifaction_coursemodule_standard_elements($formwrapper, $mform) {
     global $DB;
 
-    if (!$cm = $formwrapper->get_coursemodule()) {
+    if (!get_config('local_certifaction', 'certifactionenabled')) {
         return;
     }
 
-    if (!get_config('local_certifaction', 'certifactionenabled')) {
+    // Certifaction only applies to assignment submissions.
+    $current = $formwrapper->get_current();
+    if (empty($current->modulename) || $current->modulename !== 'assign') {
         return;
     }
 
@@ -49,8 +49,13 @@ function local_certifaction_coursemodule_standard_elements(moodleform $formwrapp
     $mform->addElement('selectyesno', 'certifactionsubmission', $name);
     $mform->addHelpButton('certifactionsubmission', 'certifactionsubmission', 'local_certifaction');
 
-    if ($config = $DB->get_record(utils::CONFIG_TABLE, ['cmid' => $cm->id, 'name' => utils::SUBMISSION_SETTING])) {
-        $mform->setDefault('certifactionsubmission', $config->value);
+    // When editing an existing assignment, default to its saved value. New assignments fall back
+    // to the site-wide admin default and lock that the assignment form applies for this field.
+    if (
+        ($cm = $formwrapper->get_coursemodule())
+            && ($config = $DB->get_record(utils::ASSIGN_TABLE, ['cmid' => $cm->id]))
+    ) {
+        $mform->setDefault('certifactionsubmission', $config->enabled);
     }
 }
 
@@ -59,10 +64,8 @@ function local_certifaction_coursemodule_standard_elements(moodleform $formwrapp
  *
  * @param stdClass $data
  * @param stdClass $course
- * @return stdClass
- * @throws dml_exception
  */
-function local_certifaction_coursemodule_edit_post_actions(stdClass $data, stdClass $course): stdClass {
+function local_certifaction_coursemodule_edit_post_actions($data, $course) {
     global $DB, $USER;
 
     if (!get_config('local_certifaction', 'certifactionenabled')) {
@@ -73,26 +76,25 @@ function local_certifaction_coursemodule_edit_post_actions(stdClass $data, stdCl
         return $data;
     }
 
-    $record = $DB->get_record(utils::CONFIG_TABLE, ['cmid' => $data->coursemodule, 'name' => utils::SUBMISSION_SETTING]);
+    $record = $DB->get_record(utils::ASSIGN_TABLE, ['cmid' => $data->coursemodule]);
     if (!$record) {
         $record = new stdClass();
         $record->cmid = $data->coursemodule;
-        $record->name = utils::SUBMISSION_SETTING;
-        $record->value = $data->certifactionsubmission;
+        $record->enabled = $data->certifactionsubmission;
         $record->usermodified = $USER->id;
         $record->timecreated = $record->timemodified = time();
 
-        $DB->insert_record(utils::CONFIG_TABLE, $record);
+        $DB->insert_record(utils::ASSIGN_TABLE, $record);
 
         return $data;
     }
 
-    if ($record->value !== $data->certifactionsubmission) {
-        $record->value = $data->certifactionsubmission;
+    if ((int) $record->enabled !== (int) $data->certifactionsubmission) {
+        $record->enabled = $data->certifactionsubmission;
         $record->usermodified = $USER->id;
         $record->timemodified = time();
 
-        $DB->update_record(utils::CONFIG_TABLE, $record);
+        $DB->update_record(utils::ASSIGN_TABLE, $record);
     }
 
     return $data;

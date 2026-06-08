@@ -1,0 +1,22 @@
+/* Verification details panel shown under a submitted file. */
+.local-certifaction-panel {
+    /* Indent past the YUI tree's depth/toggle cells so it lines up under the file entry. */
+    margin: 0.25rem 0 0.75rem 2.5rem;
+    max-width: 36rem;
+}
+
+.local-certifaction-panel .local-certifaction-verification {
+    margin-bottom: 0;
+}
+
+/* Sit the close button in the panel's top-right corner, on the same line as the
+   first list item, instead of taking up its own row above the content. */
+.local-certifaction-verification {
+    position: relative;
+}
+
+.local-certifaction-close {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.75rem;
+}

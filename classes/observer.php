@@ -14,25 +14,26 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
+use local_certifaction\utils;
+
 /**
- * Event observers supported by this plugin.
+ * Event observer for local_certifaction.
  *
  * @package     local_certifaction
- * @copyright   2022 Adrian Perez <me@adrianperez.me>
+ * @copyright   2026 Adrian Perez <me@adrianperez.me>
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-
-use local_certifaction\utils;
-use mod_assign\event\assessable_submitted;
-
-defined('MOODLE_INTERNAL') || die();
-
 class local_certifaction_observer {
-
-    public static function assignsubmission_submitted(assessable_submitted $event) {
-        if (get_config('local_certifaction', 'certifactionenabled')) {
-            $certifaction = new utils();
-            $certifaction->assessable_submitted_event_handler($event);
+    /**
+     * Register the submitted assignment files when a submission is made.
+     *
+     * @param \mod_assign\event\assessable_submitted $event The submission event.
+     */
+    public static function assignsubmission_submitted(\mod_assign\event\assessable_submitted $event) {
+        if (!get_config('local_certifaction', 'certifactionenabled')) {
+            return;
         }
+
+        (new utils())->event_handler($event);
     }
 }
