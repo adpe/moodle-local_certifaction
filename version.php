@@ -26,6 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'local_certifaction';
 $plugin->release = '0.1.0';
-$plugin->version = 2026060800;
-$plugin->requires = 2020061500;
+$plugin->version = 2026060801;
+$plugin->requires = 2025041400; // Moodle 5.0 (the lowest release with PHP 8.2+, which this plugin targets).
+$plugin->supported = [500, 501]; // Moodle 5.0 to 5.1.
 $plugin->maturity = MATURITY_ALPHA;
