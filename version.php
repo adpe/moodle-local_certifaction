@@ -27,5 +27,6 @@ defined('MOODLE_INTERNAL') || die();
 $plugin->component = 'local_certifaction';
 $plugin->release = '0.1.0';
 $plugin->version = 2026060800;
-$plugin->requires = 2020061500;
-$plugin->maturity = MATURITY_ALPHA;
+$plugin->requires = 2025041400;
+$plugin->supported = [500, 501];
+$plugin->maturity = MATURITY_BETA;
